@@ -1,1 +1,146 @@
-
+const artWorks = [
+    {
+        id: 1,
+        image: "assets/images/art/art01.jpg",
+        title: "작품 01",
+        artist: "미정",
+        answer: null,
+        description: "작품 선정 후 해설이 추가됩니다.",
+        wall: 0,
+        x: 8, y: 23, w: 19,
+        ratio: "4/3",
+        frame: "wood"
+    },
+    {
+        id: 2,
+        image: "assets/images/art/art02.jpg",
+        title: "작품 02",
+        artist: "미정",
+        answer: null,
+        description: "작품 선정 후 해설이 추가됩니다.",
+        wall: 0,
+        x: 30, y: 8, w: 12,
+        ratio: "3/4",
+        frame: ""
+    },
+    {
+        id: 3,
+        image: "assets/images/art/art03.jpg",
+        title: "작품 03",
+        artist: "미정",
+        answer: null,
+        description: "작품 선정 후 해설이 추가됩니다.",
+        wall: 0,
+        x: 45, y: 30, w: 25,
+        ratio: "3/2",
+        frame: "light"
+    },
+    {
+        id: 4,
+        image: "assets/images/art/art04.jpg",
+        title: "작품 04",
+        artist: "미정",
+        answer: null,
+        description: "작품 선정 후 해설이 추가됩니다.",
+        wall: 0,
+        x: 74, y: 10, w: 18,
+        ratio: "16/9",
+        frame: ""
+    },
+    {
+        id: 5,
+        image: "assets/images/art/art05.jpg",
+        title: "작품 05",
+        artist: "미정",
+        answer: null,
+        description: "작품 선정 후 해설이 추가됩니다.",
+        wall: 0,
+        x: 76, y: 53, w: 12,
+        ratio: "1/1",
+        frame: "wood"
+    },
+    {
+        id: 6,
+        image: "assets/images/art/art06.jpg",
+        title: "작품 06",
+        artist: "미정",
+        answer: null,
+        description: "작품 선정 후 해설이 추가됩니다.",
+        wall: 0,
+        x: 12, y: 70, w: 15,
+        ratio: "2/1",
+        frame: "light"
+    },
+    {
+        id: 7,
+        image: "assets/images/art/art07.jpg",
+        title: "작품 07",
+        artist: "미정",
+        answer: null,
+        description: "작품 선정 후 해설이 추가됩니다.",
+        wall: 1,
+        x: 9, y: 10, w: 13,
+        ratio: "3/4",
+        frame: ""
+    },
+    {
+        id: 8,
+        image: "assets/images/art/art08.jpg",
+        title: "작품 08",
+        artist: "미정",
+        answer: null,
+        description: "작품 선정 후 해설이 추가됩니다.",
+        wall: 1,
+        x: 26, y: 20, w: 24,
+        ratio: "3/2",
+        frame: "wood"
+    },
+    {
+        id: 9,
+        image: "assets/images/art/art09.jpg",
+        title: "작품 09",
+        artist: "미정",
+        answer: null,
+        description: "작품 선정 후 해설이 추가됩니다.",
+        wall: 1,
+        x: 55, y: 8, w: 16,
+        ratio: "4/3",
+        frame: "light"
+    },
+    {
+        id: 10,
+        image: "assets/images/art/art10.jpg",
+        title: "작품 10",
+        artist: "미정",
+        answer: null,
+        description: "작품 선정 후 해설이 추가됩니다.",
+        wall: 1,
+        x: 76, y: 25, w: 15,
+        ratio: "1/1",
+        frame: ""
+    },
+    {
+        id: 11,
+        image: "assets/images/art/art11.jpg",
+        title: "작품 11",
+        artist: "미정",
+        answer: null,
+        description: "작품 선정 후 해설이 추가됩니다.",
+        wall: 1,
+        x: 15, y: 66, w: 14,
+        ratio: "2/1",
+        frame: "light"
+    },
+    {
+        id: 12,
+        image: "assets/images/art/art12.jpg",
+        title: "작품 12",
+        artist: "미정",
+        answer: null,
+        description: "작품 선정 후 해설이 추가됩니다.",
+        wall: 1,
+        x: 54, y: 55, w: 19,
+        ratio: "16/9",
+        frame: "wood"
+    }
+];
