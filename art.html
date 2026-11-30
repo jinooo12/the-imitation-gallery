@@ -1,1 +1,120 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ART GALLERY | THE IMITATION GALLERY</title>
+    <link rel="stylesheet" href="css/exhibition.css">
+    <script src="js/data.js" defer></script>
+    <script src="js/exhibition.js" defer></script>
+</head>
+<body>
 
+    <header class="header">
+        <a href="index.html" class="back-button">← LOBBY</a>
+        <a href="index.html" class="logo">TIG.</a>
+        <span class="room-name">ROOM 01 / ART</span>
+    </header>
+
+    <main>
+        <section class="gallery-title">
+            <p class="eyebrow">THE IMITATION GALLERY</p>
+            <h1>ART GALLERY.</h1>
+            <p class="description">
+                작품을 자유롭게 감상하고 창작자를 판단해 보세요.
+            </p>
+        </section>
+
+        <section class="gallery-space">
+
+            <div class="wall-window">
+                <div class="wall-track" id="wallTrack"></div>
+            </div>
+
+            <div class="floor"></div>
+
+            <button class="move-button prev" id="prevButton"
+                    aria-label="이전 전시 벽">←</button>
+
+            <button class="move-button next" id="nextButton"
+                    aria-label="다음 전시 벽">→</button>
+
+            <div class="wall-indicator" id="wallIndicator">
+                WALL 01 / 02
+            </div>
+
+        </section>
+
+        <section class="gallery-bottom">
+            <div class="progress-area">
+                <span>EXHIBITION PROGRESS</span>
+                <div class="progress-bar">
+                    <div id="progressFill"></div>
+                </div>
+                <span id="progressText">0 / 12</span>
+            </div>
+
+            <p class="guide">
+                SELECT AN ARTWORK TO EXPLORE
+            </p>
+
+            <button id="scoreButton" class="score-button">
+                MY RECORD ↗
+            </button>
+        </section>
+    </main>
+
+    <footer>
+        <span>THE IMITATION GALLERY</span>
+        <span>HUMAN OR AI?</span>
+    </footer>
+
+    <!-- 작품 감상 창 -->
+    <dialog id="artModal" class="art-modal">
+
+        <button id="closeModal" class="close-button"
+                aria-label="닫기">×</button>
+
+        <div class="modal-image-area">
+            <img id="modalImage" alt="전시 작품">
+        </div>
+
+        <div class="modal-content">
+            <p class="eyebrow" id="modalNumber"></p>
+
+            <h2 id="modalTitle">UNKNOWN ARTIST</h2>
+
+            <p class="question">
+                이 작품은 누가 창작했을까요?
+            </p>
+
+            <div class="answer-buttons">
+                <button id="humanButton">
+                    HUMAN
+                    <small>인간 창작물</small>
+                </button>
+
+                <button id="aiButton">
+                    AI
+                    <small>인공지능 창작물</small>
+                </button>
+            </div>
+
+            <div id="answerResult" hidden></div>
+        </div>
+
+    </dialog>
+
+    <!-- 관람 기록 창 -->
+    <dialog id="scoreModal" class="score-modal">
+        <button id="closeScore" class="close-button"
+                aria-label="닫기">×</button>
+
+        <p class="eyebrow">YOUR EXHIBITION RECORD</p>
+        <h2>MY RECORD.</h2>
+
+        <div id="scoreContent"></div>
+    </dialog>
+
+</body>
+</html>
