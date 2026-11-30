@@ -373,3 +373,30 @@ button {
         transition: none !important;
     }
 }
+/* 미술관 인트로 3초 설정 */
+
+.background-overlay,
+.header,
+.hero .eyebrow,
+.hero h1 {
+    animation-delay: 3s;
+}
+
+.subtitle,
+.description {
+    animation-delay: 3.2s;
+}
+
+.section-label,
+.room-card:nth-child(1) {
+    animation-delay: 3.4s;
+}
+
+.room-card:nth-child(2) {
+    animation-delay: 3.55s;
+}
+
+.room-card:nth-child(3),
+.footer {
+    animation-delay: 3.7s;
+}
