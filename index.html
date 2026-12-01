@@ -1,66 +1,172 @@
-
 <!DOCTYPE html>
 <html lang="ko">
+
 <head>
+
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="인간과 인공지능의 창작물을 비교하고 감상하는 디지털 미술관">
+
     <title>THE IMITATION GALLERY</title>
-    <link rel="stylesheet" href="css/style.css">
-    <script src="js/main.js" defer></script>
+
+    <!-- 배경 이미지 우선 로딩 -->
+    <link rel="preload"
+          as="image"
+          href="assets/images/gallery.png">
+
+    <!-- CSS -->
+    <link rel="stylesheet"
+          href="css/style.css?v=5">
+
+    <!-- 인트로 중 글씨가 먼저 나타나는 현상 방지 -->
+    <style>
+        body.intro-loading > :not(.gallery-background) {
+            opacity: 0 !important;
+            visibility: hidden !important;
+            pointer-events: none !important;
+        }
+    </style>
+
+    <!-- JavaScript -->
+    <script src="js/main.js?v=5" defer></script>
+
 </head>
-<body>
+
+<body class="intro-loading">
+
+    <!-- =================================
+         01. 미술관 배경
+    ================================== -->
 
     <div class="gallery-background"></div>
+
     <div class="background-overlay"></div>
 
-    <header class="header">
-        <a href="index.html" class="logo">TIG.</a>
 
-        <button class="about-button" id="aboutButton">
+    <!-- =================================
+         02. 상단 메뉴
+    ================================== -->
+
+    <header class="header">
+
+        <a href="index.html" class="logo">
+            TIG.
+        </a>
+
+        <button class="about-button"
+                type="button">
             ABOUT
         </button>
+
     </header>
+
+
+    <!-- =================================
+         03. 메인 화면
+    ================================== -->
 
     <main class="main">
 
         <section class="hero">
-            <p class="eyebrow">A DIGITAL EXHIBITION</p>
 
-            <h1>THE IMITATION<br>GALLERY.</h1>
+            <p class="eyebrow">
+                A DIGITAL EXHIBITION
+            </p>
 
-            <p class="subtitle">HUMAN OR AI?</p>
+            <h1>
+                THE IMITATION<br>
+                GALLERY.
+            </h1>
+
+            <p class="subtitle">
+                HUMAN OR AI?
+            </p>
 
             <p class="description">
-                인간의 창작과 인공지능의 모방.<br>
-                당신은 그 경계를 구별할 수 있습니까?
+                인간과 인공지능의 창작물이 공존하는 공간.<br>
+                당신은 그 차이를 구별할 수 있나요?
             </p>
+
         </section>
+
+
+        <!-- =================================
+             04. 전시관 선택
+        ================================== -->
 
         <section class="exhibitions">
 
-            <p class="section-label">CHOOSE YOUR EXHIBITION</p>
+            <p class="section-label">
+                CHOOSE YOUR EXHIBITION
+            </p>
 
             <div class="room-list">
 
+
+                <!-- ART 전시관 -->
+
                 <a href="art.html" class="room-card">
-                    <span class="room-number">ROOM 01</span>
+
+                    <span class="room-number">
+                        ROOM 01
+                    </span>
+
                     <h2>ART</h2>
-                    <p>그림 전시관</p>
-                    <span class="arrow">↗</span>
+
+                    <p>
+                        그림과 시각 예술
+                    </p>
+
+                    <span class="arrow">
+                        ↗
+                    </span>
+
                 </a>
+
+
+                <!-- LITERATURE 전시관 -->
 
                 <a href="literature.html" class="room-card">
-                    <span class="room-number">ROOM 02</span>
+
+                    <span class="room-number">
+                        ROOM 02
+                    </span>
+
                     <h2>LITERATURE</h2>
-                    <p>문학 전시관</p>
-                    <span class="arrow">↗</span>
+
+                    <p>
+                        문학과 이야기
+                    </p>
+
+                    <span class="arrow">
+                        ↗
+                    </span>
+
                 </a>
 
+
+                <!-- MUSIC 전시관 -->
+
                 <a href="music.html" class="room-card">
-                    <span class="room-number">ROOM 03</span>
+
+                    <span class="room-number">
+                        ROOM 03
+                    </span>
+
                     <h2>MUSIC</h2>
-                    <p>음악 전시관</p>
-                    <span class="arrow">↗</span>
+
+                    <p>
+                        음악과 감정
+                    </p>
+
+                    <span class="arrow">
+                        ↗
+                    </span>
+
                 </a>
 
             </div>
@@ -69,42 +175,97 @@
 
     </main>
 
+
+    <!-- =================================
+         05. 하단 문구
+    ================================== -->
+
     <footer class="footer">
-        <span>© 2026 THE IMITATION GALLERY</span>
-        <span>AN EXPERIMENT IN CREATIVITY</span>
+
+        <span>
+            THE IMITATION GALLERY © 2026
+        </span>
+
+        <span>
+            WHAT MAKES ART HUMAN?
+        </span>
+
     </footer>
 
+
+    <!-- =================================
+         06. ABOUT 팝업
+    ================================== -->
+
     <dialog class="about-modal" id="aboutModal">
-        <button class="close-button" id="closeButton"
-                aria-label="닫기">×</button>
 
-        <p class="eyebrow">ABOUT THE EXHIBITION</p>
-
-        <h2>What makes art<br>human?</h2>
-
-        <p>
-            인공지능은 그림을 그리고, 글을 쓰고,
-            음악을 만들어냅니다.
-        </p>
-
-        <p>
-            그렇다면 우리는 인간의 창작물과
-            인공지능의 창작물을 구별할 수 있을까요?
-        </p>
-
-        <p>
-            THE IMITATION GALLERY는 인간과 AI의
-            창작물을 직접 감상하고 판별하며
-            예술의 경계를 탐구하는 디지털 미술관입니다.
-        </p>
-
-        <button class="modal-enter" id="enterButton">
-            RETURN TO GALLERY →
+        <button class="close-button"
+                type="button"
+                aria-label="닫기">
+            ×
         </button>
+
+        <p class="eyebrow">
+            ABOUT THE EXHIBITION
+        </p>
+
+        <h2>
+            WHAT MAKES<br>
+            ART HUMAN?
+        </h2>
+
+        <p>
+            인공지능은 이제 그림을 그리고,
+            이야기를 쓰고, 음악을 작곡합니다.
+        </p>
+
+        <p>
+            인간의 창작물과 인공지능의 창작물 사이의
+            경계는 점점 흐려지고 있습니다.
+        </p>
+
+        <p>
+            THE IMITATION GALLERY는 그림, 문학,
+            음악이라는 세 가지 전시를 통해
+            인간과 인공지능의 창작물을 직접 감상하고
+            구별해 보는 디지털 미술관입니다.
+        </p>
+
+        <p>
+            작품을 자유롭게 감상하고,
+            당신만의 판단을 내려 보세요.
+        </p>
+
+        <button class="modal-enter" type="button">
+            ENTER THE GALLERY ↗
+        </button>
+
     </dialog>
 
-    <div class="page-transition" id="pageTransition"></div>
 
-<body class="intro-loading">
+    <!-- =================================
+         07. 페이지 전환 효과
+    ================================== -->
+
+    <div class="page-transition"></div>
+
+
+    <!-- JavaScript 비활성화 시 화면 숨김 방지 -->
+
+    <noscript>
+        <style>
+            body.intro-loading > * {
+                opacity: 1 !important;
+                visibility: visible !important;
+                pointer-events: auto !important;
+            }
+
+            body.intro-loading .page-transition {
+                display: none !important;
+            }
+        </style>
+    </noscript>
+
+</body>
+
 </html>
-
