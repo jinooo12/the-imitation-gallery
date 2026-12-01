@@ -1,5 +1,14 @@
-
 @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@300;400;500;600&display=swap');
+
+/* ========================================
+   01. 기본 설정
+======================================== */
+
+:root {
+    --black: #171717;
+    --white: #ffffff;
+    --gray: #666666;
+}
 
 * {
     margin: 0;
@@ -7,10 +16,9 @@
     box-sizing: border-box;
 }
 
-:root {
-    --black: #171717;
-    --white: #ffffff;
-    --gray: #666666;
+html {
+    width: 100%;
+    min-height: 100%;
 }
 
 body {
@@ -19,8 +27,11 @@ body {
     font-family: 'Montserrat', 'Noto Sans KR', sans-serif;
     color: var(--black);
     background: #eeeeec;
+
     display: flex;
     flex-direction: column;
+
+    isolation: isolate;
 }
 
 a {
@@ -33,36 +44,75 @@ button {
     cursor: pointer;
 }
 
-/* 미술관 배경 */
+
+/* ========================================
+   02. 미술관 배경
+======================================== */
 
 .gallery-background {
     position: fixed;
     inset: 0;
+
+    width: 100%;
+    height: 100%;
+
     background-image: url('../assets/images/gallery.png');
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
+
     z-index: -2;
-    animation: backgroundEnter 1.5s ease-out;
 }
 
 .background-overlay {
     position: fixed;
     inset: 0;
+
     background: linear-gradient(
         to bottom,
         rgba(255, 255, 255, 0.45),
         rgba(255, 255, 255, 0.08) 55%,
         rgba(255, 255, 255, 0.35)
     );
+
     z-index: -1;
+    pointer-events: none;
 }
 
-/* 상단 메뉴 */
+
+/* ========================================
+   03. 인트로 강제 숨김
+======================================== */
+
+/* JavaScript에서 intro-loading 클래스를
+   제거하기 전까지 배경만 표시 */
+
+body.intro-loading .header,
+body.intro-loading .main,
+body.intro-loading main,
+body.intro-loading .hero,
+body.intro-loading .exhibitions,
+body.intro-loading .room-card,
+body.intro-loading .footer,
+body.intro-loading footer,
+body.intro-loading .background-overlay {
+
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+    animation: none !important;
+
+}
+
+
+/* ========================================
+   04. 상단 메뉴
+======================================== */
 
 .header {
     width: 100%;
     padding: 28px 5%;
+
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -77,95 +127,133 @@ button {
 .about-button {
     border: none;
     background: transparent;
+
     font-size: 12px;
     font-weight: 600;
     letter-spacing: 3px;
+
     padding: 10px 0;
-    transition: opacity 0.3s;
+
+    transition: opacity 0.3s ease;
 }
 
 .about-button:hover {
     opacity: 0.5;
 }
 
-/* 메인 화면 */
+
+/* ========================================
+   05. 메인 화면
+======================================== */
 
 .main {
     flex: 1;
+
     display: flex;
     flex-direction: column;
     justify-content: space-between;
     align-items: center;
+
     padding: 3vh 5% 5vh;
 }
 
 .hero {
     text-align: center;
-    animation: fadeUp 1s ease both;
 }
 
 .eyebrow {
     font-size: 11px;
-    letter-spacing: 5px;
     font-weight: 500;
+    letter-spacing: 5px;
+
     margin-bottom: 22px;
 }
+
+
+/* 메인 제목 */
 
 .hero h1 {
     font-size: clamp(42px, 6vw, 100px);
     font-weight: 700;
+
     line-height: 0.98;
     letter-spacing: -0.045em;
 }
 
+
+/* HUMAN OR AI? */
+
 .subtitle {
     margin-top: 22px;
+
     font-size: 15px;
     font-weight: 500;
     letter-spacing: 7px;
 }
 
+
+/* 설명 문구 */
+
 .description {
     margin-top: 22px;
+
     font-family: 'Noto Sans KR', sans-serif;
     font-size: 13px;
-    line-height: 1.9;
     font-weight: 400;
-    color: #333;
+    line-height: 1.9;
+
+    color: #333333;
 }
 
-/* 전시관 선택 */
+
+/* ========================================
+   06. 전시관 선택 영역
+======================================== */
 
 .exhibitions {
     width: 100%;
     max-width: 1050px;
+
     margin-top: 60px;
-    animation: fadeUp 1s 0.3s ease both;
 }
 
 .section-label {
     text-align: center;
+
     font-size: 10px;
     font-weight: 600;
     letter-spacing: 4px;
+
     margin-bottom: 22px;
 }
 
 .room-list {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
+
     gap: 18px;
 }
 
+
+/* ========================================
+   07. 전시관 버튼
+======================================== */
+
 .room-card {
     position: relative;
+
     display: block;
-    padding: 26px 28px;
+
     min-height: 150px;
+    padding: 26px 28px;
+
     background: rgba(255, 255, 255, 0.72);
+
     border: 1px solid rgba(255, 255, 255, 0.9);
+
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
+
     transition:
         transform 0.35s ease,
         background 0.35s ease,
@@ -174,7 +262,9 @@ button {
 
 .room-card:hover {
     background: rgba(255, 255, 255, 0.98);
+
     transform: translateY(-8px);
+
     box-shadow: 0 15px 35px rgba(0, 0, 0, 0.09);
 }
 
@@ -182,11 +272,13 @@ button {
     font-size: 10px;
     font-weight: 500;
     letter-spacing: 2px;
-    color: #666;
+
+    color: #666666;
 }
 
 .room-card h2 {
     margin-top: 18px;
+
     font-size: clamp(20px, 2.2vw, 30px);
     font-weight: 600;
     letter-spacing: -1px;
@@ -194,99 +286,136 @@ button {
 
 .room-card p {
     margin-top: 8px;
+
     font-family: 'Noto Sans KR', sans-serif;
     font-size: 12px;
-    color: #555;
+
+    color: #555555;
 }
 
 .arrow {
     position: absolute;
     right: 24px;
     bottom: 22px;
+
     font-size: 25px;
-    transition: transform 0.3s;
+
+    transition: transform 0.3s ease;
 }
 
 .room-card:hover .arrow {
     transform: translate(3px, -3px);
 }
 
-/* 하단 */
+
+/* ========================================
+   08. 하단 문구
+======================================== */
 
 .footer {
     padding: 22px 5%;
+
     display: flex;
     justify-content: space-between;
+
     gap: 15px;
+
     font-size: 9px;
     font-weight: 500;
     letter-spacing: 1.5px;
-    color: #333;
+
+    color: #333333;
 }
 
-/* 프로젝트 소개 */
+
+/* ========================================
+   09. ABOUT 팝업
+======================================== */
 
 .about-modal {
     position: fixed;
     inset: 0;
+
     margin: auto;
+
     width: min(540px, 90%);
     max-height: 90vh;
+
     overflow: auto;
+
     padding: 50px;
+
     border: none;
-    background: white;
+
+    background: #ffffff;
     color: #171717;
 }
 
 .about-modal::backdrop {
     background: rgba(0, 0, 0, 0.3);
+
     backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
 }
 
 .about-modal h2 {
     font-size: clamp(28px, 5vw, 40px);
     line-height: 1.1;
-    margin-bottom: 30px;
     letter-spacing: -2px;
+
+    margin-bottom: 30px;
 }
 
 .about-modal p:not(.eyebrow) {
     font-family: 'Noto Sans KR', sans-serif;
     font-size: 14px;
     line-height: 1.9;
+
     margin-bottom: 18px;
-    color: #555;
+
+    color: #555555;
 }
 
 .close-button {
     position: absolute;
     top: 15px;
     right: 20px;
+
     border: none;
     background: transparent;
+
     font-size: 30px;
 }
 
 .modal-enter {
     margin-top: 15px;
     padding: 15px 20px;
+
     background: #171717;
-    color: white;
+    color: #ffffff;
+
     border: none;
+
     font-size: 11px;
     letter-spacing: 2px;
 }
 
-/* 화면 전환 */
+
+/* ========================================
+   10. 전시관 이동 효과
+======================================== */
 
 .page-transition {
     position: fixed;
     inset: 0;
-    background: white;
+
+    background: #ffffff;
+
     opacity: 0;
     pointer-events: none;
+
     z-index: 100;
+
     transition: opacity 0.45s ease;
 }
 
@@ -295,35 +424,153 @@ button {
     pointer-events: auto;
 }
 
-/* 애니메이션 */
 
-@keyframes fadeUp {
+/* ========================================
+   11. 인트로 종료 후 등장 애니메이션
+======================================== */
+
+/* JavaScript가 intro-loading 클래스를
+   제거하면 아래 애니메이션이 실행됨 */
+
+
+/* 배경 오버레이 */
+
+body:not(.intro-loading) .background-overlay {
+    animation: fadeIn 1s ease both;
+}
+
+
+/* 상단 메뉴 */
+
+body:not(.intro-loading) .header {
+    animation: fadeIn 0.8s ease both;
+}
+
+
+/* 상단 작은 문구 */
+
+body:not(.intro-loading) .hero .eyebrow {
+    animation: fadeUp 0.8s ease both;
+}
+
+
+/* 메인 제목 */
+
+body:not(.intro-loading) .hero h1 {
+    animation: fadeUp 1s ease both;
+}
+
+
+/* 부제목 */
+
+body:not(.intro-loading) .subtitle {
+    animation: fadeUp 0.8s ease 0.2s both;
+}
+
+
+/* 설명 */
+
+body:not(.intro-loading) .description {
+    animation: fadeUp 0.8s ease 0.2s both;
+}
+
+
+/* 전시관 선택 안내 */
+
+body:not(.intro-loading) .section-label {
+    animation: fadeUp 0.8s ease 0.4s both;
+}
+
+
+/* ART */
+
+body:not(.intro-loading) .room-card:nth-child(1) {
+    animation: roomEnter 0.8s ease 0.4s backwards;
+}
+
+
+/* LITERATURE */
+
+body:not(.intro-loading) .room-card:nth-child(2) {
+    animation: roomEnter 0.8s ease 0.55s backwards;
+}
+
+
+/* MUSIC */
+
+body:not(.intro-loading) .room-card:nth-child(3) {
+    animation: roomEnter 0.8s ease 0.7s backwards;
+}
+
+
+/* 하단 문구 */
+
+body:not(.intro-loading) .footer {
+    animation: fadeIn 0.8s ease 0.7s both;
+}
+
+
+/* ========================================
+   12. 애니메이션 정의
+======================================== */
+
+@keyframes fadeIn {
+
     from {
         opacity: 0;
-        transform: translateY(18px);
+        visibility: hidden;
     }
 
     to {
         opacity: 1;
+        visibility: visible;
+    }
+
+}
+
+@keyframes fadeUp {
+
+    from {
+        opacity: 0;
+        visibility: hidden;
+
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        visibility: visible;
+
         transform: translateY(0);
     }
+
 }
 
-@keyframes backgroundEnter {
+@keyframes roomEnter {
+
     from {
-        transform: scale(1.035);
-        opacity: 0.5;
+        opacity: 0;
+        visibility: hidden;
+
+        transform: translateY(25px);
     }
 
     to {
-        transform: scale(1);
         opacity: 1;
+        visibility: visible;
+
+        transform: translateY(0);
     }
+
 }
 
-/* 모바일 화면 */
+
+/* ========================================
+   13. 태블릿 및 모바일 대응
+======================================== */
 
 @media (max-width: 768px) {
+
     .header {
         padding: 22px 6%;
     }
@@ -340,18 +587,34 @@ button {
         letter-spacing: 3px;
     }
 
+    .subtitle {
+        font-size: 12px;
+        letter-spacing: 5px;
+    }
+
+    .description {
+        font-size: 12px;
+    }
+
+    .exhibitions {
+        margin-top: 40px;
+    }
+
     .room-list {
         grid-template-columns: 1fr;
+
         gap: 12px;
     }
 
     .room-card {
         min-height: 110px;
+
         padding: 20px 24px;
     }
 
     .room-card h2 {
         margin-top: 10px;
+
         font-size: 25px;
     }
 
@@ -363,40 +626,35 @@ button {
     .about-modal {
         padding: 35px 25px;
     }
+
 }
 
-@media (prefers-reduced-motion: reduce) {
-    *,
-    *::before,
-    *::after {
-        animation: none !important;
-        transition: none !important;
+
+/* ========================================
+   14. 작은 모바일 화면 대응
+======================================== */
+
+@media (max-width: 480px) {
+
+    .logo {
+        font-size: 25px;
     }
-}
-/* 미술관 인트로 3초 설정 */
 
-.background-overlay,
-.header,
-.hero .eyebrow,
-.hero h1 {
-    animation-delay: 3s;
-}
+    .hero h1 {
+        font-size: 36px;
+    }
 
-.subtitle,
-.description {
-    animation-delay: 3.2s;
-}
+    .eyebrow {
+        font-size: 9px;
+    }
 
-.section-label,
-.room-card:nth-child(1) {
-    animation-delay: 3.4s;
-}
+    .room-card {
+        min-height: 100px;
+    }
 
-.room-card:nth-child(2) {
-    animation-delay: 3.55s;
-}
+    .arrow {
+        right: 20px;
+        bottom: 18px;
+    }
 
-.room-card:nth-child(3),
-.footer {
-    animation-delay: 3.7s;
 }
