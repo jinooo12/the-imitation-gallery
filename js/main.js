@@ -1,71 +1,98 @@
+/* =========================
+   미술관 3초 인트로
+========================= */
 
-document.addEventListener("DOMContentLoaded", () => {
+document.body.classList.add("intro-loading");
 
-    const aboutButton = document.getElementById("aboutButton");
-    const aboutModal = document.getElementById("aboutModal");
-    const closeButton = document.getElementById("closeButton");
-    const enterButton = document.getElementById("enterButton");
+const backgroundImage = new Image();
 
-    const roomCards = document.querySelectorAll(".room-card");
-    const transition = document.getElementById("pageTransition");
+let introStarted = false;
 
-    // 프로젝트 소개 열기
-    aboutButton.addEventListener("click", () => {
-        aboutModal.showModal();
-    });
+function startIntro() {
 
-    // 프로젝트 소개 닫기
-    closeButton.addEventListener("click", () => {
+    if (introStarted) return;
+
+    introStarted = true;
+
+    setTimeout(() => {
+
+        document.body.classList.remove(
+            "intro-loading"
+        );
+
+    }, 3000);
+
+}
+
+backgroundImage.onload = startIntro;
+backgroundImage.onerror = startIntro;
+
+backgroundImage.src = "assets/images/gallery.png";
+
+if (backgroundImage.complete) {
+    startIntro();
+}
+
+/* =========================
+   ABOUT 팝업
+========================= */
+
+const aboutButton = document.querySelector(".about-button");
+const aboutModal = document.querySelector(".about-modal");
+const closeButton = document.querySelector(".close-button");
+const modalEnter = document.querySelector(".modal-enter");
+
+aboutButton?.addEventListener("click", () => {
+    aboutModal?.showModal();
+});
+
+closeButton?.addEventListener("click", () => {
+    aboutModal?.close();
+});
+
+modalEnter?.addEventListener("click", () => {
+    aboutModal?.close();
+});
+
+aboutModal?.addEventListener("click", (event) => {
+
+    if (event.target === aboutModal) {
         aboutModal.close();
-    });
+    }
 
-    enterButton.addEventListener("click", () => {
-        aboutModal.close();
-    });
+});
 
-    // 소개 창 바깥 영역 클릭
-    aboutModal.addEventListener("click", (event) => {
-        if (event.target === aboutModal) {
-            aboutModal.close();
-        }
-    });
+/* =========================
+   전시관 이동 애니메이션
+========================= */
 
-    // 전시관 입장 애니메이션
-    roomCards.forEach((card) => {
+const roomCards = document.querySelectorAll(".room-card");
+const pageTransition = document.querySelector(".page-transition");
 
-        card.addEventListener("click", (event) => {
+roomCards.forEach(card => {
 
-            if (
-                event.ctrlKey ||
-                event.metaKey ||
-                event.shiftKey ||
-                event.altKey
-            ) {
-                return;
-            }
+    card.addEventListener("click", (event) => {
 
-            event.preventDefault();
+        event.preventDefault();
 
-            const destination = card.href;
+        const destination = card.getAttribute("href");
 
-            transition.classList.add("active");
+        pageTransition?.classList.add("active");
 
-            const reducedMotion = window.matchMedia(
-                "(prefers-reduced-motion: reduce)"
-            ).matches;
+        setTimeout(() => {
 
-            setTimeout(() => {
-                window.location.href = destination;
-            }, reducedMotion ? 0 : 450);
+            window.location.href = destination;
 
-        });
+        }, 450);
 
-    });
-
-    // 뒤로 가기 시 화면 복구
-    window.addEventListener("pageshow", () => {
-        transition.classList.remove("active");
     });
 
 });
 
+/* 뒤로 가기 대응 */
+
+window.addEventListener("pageshow", () => {
+
+    pageTransition?.classList.remove("active");
+
+});
