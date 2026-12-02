@@ -1,1 +1,155 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+  <title>LITERATURE | THE IMITATION GALLERY</title>
+
+  <link rel="stylesheet" href="css/literature.css?v=1">
+
+  <script defer src="js/literature-data.js?v=1"></script>
+  <script defer src="js/literature.js?v=1"></script>
+</head>
+
+<body>
+
+  <header class="header">
+    <a href="index.html" class="back-link">← LOBBY</a>
+    <a href="index.html" class="logo">TIG.</a>
+    <span class="room-info">ROOM 02 / LITERATURE</span>
+  </header>
+
+  <main class="main">
+
+    <section class="gallery-title">
+      <span class="eyebrow">THE LITERARY COLLECTION</span>
+      <h1>LITERATURE GALLERY.</h1>
+      <p>문장 속에 숨겨진 창작자를 찾아보세요.</p>
+    </section>
+
+    <section class="gallery-space">
+
+      <div class="wall"></div>
+      <div class="floor"></div>
+
+      <div class="bookshelf">
+        <div class="shelf-row" id="topShelf"></div>
+        <div class="shelf-board"></div>
+        <div class="shelf-row" id="bottomShelf"></div>
+        <div class="shelf-board"></div>
+      </div>
+
+      <div class="gallery-caption">
+        SELECT A VOLUME
+      </div>
+
+    </section>
+
+    <section class="gallery-bottom">
+
+      <div class="progress-area">
+        <div class="progress-heading">
+          <span>EXHIBITION PROGRESS</span>
+          <span id="progressText">0 / 12</span>
+        </div>
+
+        <div class="progress-track">
+          <div id="progressFill"></div>
+        </div>
+      </div>
+
+      <button id="scoreButton" class="score-button">
+        VIEW MY SCORE →
+      </button>
+
+    </section>
+
+  </main>
+
+  <footer>
+    THE IMITATION GALLERY © 2026
+  </footer>
+
+  <!-- 책 감상 화면 -->
+  <dialog id="bookModal" class="book-modal">
+
+    <div class="reader">
+
+      <div class="reader-header">
+        <span id="volumeNumber">VOLUME 01 / 12</span>
+        <button id="closeBook" class="close-button"
+                aria-label="책 닫기">×</button>
+      </div>
+
+      <div class="book-stage">
+
+        <div class="open-book" id="openBook">
+
+          <div class="left-page page">
+            <span class="page-eyebrow">THE IMITATION GALLERY</span>
+            <h2 id="workTitle">이름 없는 작품</h2>
+            <div class="page-line"></div>
+            <div id="leftText" class="literary-text"></div>
+            <span class="page-number">01</span>
+          </div>
+
+          <div class="right-page page">
+            <div id="rightText" class="literary-text"></div>
+            <span class="page-number">02</span>
+          </div>
+
+          <div class="book-cover" id="bookCover">
+            <div class="cover-front">
+              <span>THE LITERARY COLLECTION</span>
+              <div class="cover-decoration">◇</div>
+              <h2 id="coverNumber">VOL. 01</h2>
+              <span>THE IMITATION GALLERY</span>
+            </div>
+            <div class="cover-back"></div>
+          </div>
+
+        </div>
+
+      </div>
+
+      <section class="answer-area">
+
+        <h2>HUMAN OR AI?</h2>
+        <p>이 글을 쓴 창작자는 누구일까요?</p>
+
+        <div class="answer-buttons">
+          <button id="humanButton">HUMAN</button>
+          <button id="aiButton">AI</button>
+        </div>
+
+        <div id="answerResult" class="answer-result"
+             aria-live="polite"></div>
+
+      </section>
+
+      <div class="reader-navigation">
+        <button id="prevBook" aria-label="이전 작품">←</button>
+        <span id="readerPagination">01 / 12</span>
+        <button id="nextBook" aria-label="다음 작품">→</button>
+      </div>
+
+    </div>
+
+  </dialog>
+
+  <!-- 점수 확인 화면 -->
+  <dialog id="scoreModal" class="score-modal">
+
+    <button id="closeScore" class="close-button"
+            aria-label="점수 창 닫기">×</button>
+
+    <span class="eyebrow">LITERATURE GALLERY</span>
+    <h2>YOUR RESULT.</h2>
+
+    <div id="scoreContent"></div>
+
+  </dialog>
+
+</body>
+</html>
