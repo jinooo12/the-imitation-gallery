@@ -49,13 +49,13 @@ additionalStyle.textContent = `
     }
 
     .artwork.correct .art-frame {
-        outline: 1px solid rgba(75, 170, 110, 0.45);
+        outline: 1px solid rgba(75, 170, 110, 0.65);
 
         box-shadow:
             0 5px 12px rgba(0, 0, 0, 0.12),
-            0 0 8px rgba(75, 170, 110, 0.35),
-            0 0 20px rgba(75, 170, 110, 0.18),
-            0 0 32px rgba(75, 170, 110, 0.08)
+            0 0 8px rgba(75, 170, 110, 0.55),
+            0 0 20px rgba(75, 170, 110, 0.30),
+            0 0 32px rgba(75, 170, 110, 0.15)
             !important;
     }
 
@@ -64,9 +64,9 @@ additionalStyle.textContent = `
 
         box-shadow:
             0 5px 12px rgba(0, 0, 0, 0.12),
-            0 0 8px rgba(210, 80, 80, 0.35),
-            0 0 20px rgba(210, 80, 80, 0.18),
-            0 0 32px rgba(210, 80, 80, 0.08)
+            0 0 8px rgba(210, 80, 80, 0.55),
+            0 0 20px rgba(210, 80, 80, 0.30),
+            0 0 32px rgba(210, 80, 80, 0.15)
             !important;
     }
 
