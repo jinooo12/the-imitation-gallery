@@ -1,1 +1,556 @@
+const topShelf = document.getElementById("topShelf");
+const bottomShelf = document.getElementById("bottomShelf");
 
+const bookModal = document.getElementById("bookModal");
+const scoreModal = document.getElementById("scoreModal");
+
+const openBook = document.getElementById("openBook");
+
+const humanButton = document.getElementById("humanButton");
+const aiButton = document.getElementById("aiButton");
+
+const answerResult = document.getElementById("answerResult");
+
+const answers = {};
+
+let currentIndex = 0;
+let isAnimating = false;
+
+const total = literatureWorks.length;
+
+const reducedMotion = window.matchMedia(
+  "(prefers-reduced-motion: reduce)"
+).matches;
+
+const wait = ms =>
+  new Promise(resolve =>
+    setTimeout(resolve, reducedMotion ? 0 : ms)
+  );
+
+function formatNumber(number) {
+  return String(number).padStart(2, "0");
+}
+
+/* CREATE BOOKS */
+
+function createBooks() {
+
+  topShelf.innerHTML = "";
+  bottomShelf.innerHTML = "";
+
+  literatureWorks.forEach((work, index) => {
+
+    const button = document.createElement("button");
+
+    button.className = "shelf-book";
+    button.dataset.id = work.id;
+
+    button.setAttribute(
+      "aria-label",
+      `${work.id}번 문학 작품`
+    );
+
+    button.style.setProperty(
+      "--book-color",
+      work.color
+    );
+
+    button.style.setProperty(
+      "--book-height",
+      `${work.height}%`
+    );
+
+    button.style.setProperty(
+      "--book-width",
+      `${work.width}%`
+    );
+
+    button.innerHTML = `
+      <div class="book-spine">
+        <span class="spine-label">VOLUME</span>
+
+        <span class="spine-number">
+          ${formatNumber(work.id)}
+        </span>
+
+        <span class="spine-decoration"></span>
+      </div>
+    `;
+
+    button.addEventListener("click", () => {
+      extractBook(index);
+    });
+
+    if (index < 6) {
+      topShelf.appendChild(button);
+    } else {
+      bottomShelf.appendChild(button);
+    }
+
+  });
+}
+
+function getShelfBook(index) {
+  return document.querySelector(
+    `.shelf-book[data-id="${literatureWorks[index].id}"]`
+  );
+}
+
+/* FLYING BOOK */
+
+function createFlyingBook(work, rect) {
+
+  const flyingBook = document.createElement("div");
+
+  flyingBook.className = "flying-book";
+
+  flyingBook.style.setProperty(
+    "--book-color",
+    work.color
+  );
+
+  Object.assign(flyingBook.style, {
+    left: `${rect.left}px`,
+    top: `${rect.top}px`,
+    width: `${rect.width}px`,
+    height: `${rect.height}px`
+  });
+
+  flyingBook.textContent =
+    `VOL. ${formatNumber(work.id)}`;
+
+  document.body.appendChild(flyingBook);
+
+  return flyingBook;
+}
+
+/* EXTRACT BOOK */
+
+async function extractBook(index) {
+
+  if (isAnimating || bookModal.open) return;
+
+  isAnimating = true;
+  currentIndex = index;
+
+  const work = literatureWorks[index];
+  const source = getShelfBook(index);
+
+  const rect = source.getBoundingClientRect();
+
+  const flyingBook = createFlyingBook(work, rect);
+
+  source.classList.add("extracted");
+
+  const targetWidth = Math.min(
+    250,
+    window.innerWidth * 0.38
+  );
+
+  const targetHeight = Math.min(
+    350,
+    window.innerHeight * 0.55
+  );
+
+  const targetLeft =
+    (window.innerWidth - targetWidth) / 2;
+
+  const targetTop =
+    (window.innerHeight - targetHeight) / 2;
+
+  const animation = flyingBook.animate(
+    [
+      {
+        left: `${rect.left}px`,
+        top: `${rect.top}px`,
+        width: `${rect.width}px`,
+        height: `${rect.height}px`,
+        transform: "perspective(900px) rotateY(0deg)"
+      },
+      {
+        offset: 0.3,
+        left: `${rect.left}px`,
+        top: `${rect.top - 30}px`,
+        width: `${rect.width * 1.15}px`,
+        height: `${rect.height * 1.05}px`,
+        transform:
+          "perspective(900px) rotateY(-35deg)"
+      },
+      {
+        left: `${targetLeft}px`,
+        top: `${targetTop}px`,
+        width: `${targetWidth}px`,
+        height: `${targetHeight}px`,
+        transform:
+          "perspective(900px) rotateY(0deg)"
+      }
+    ],
+    {
+      duration: reducedMotion ? 1 : 850,
+      easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+      fill: "forwards"
+    }
+  );
+
+  await animation.finished;
+
+  renderBook();
+
+  openBook.classList.remove("closing", "turning");
+  openBook.classList.add("opening");
+
+  bookModal.showModal();
+
+  flyingBook.remove();
+
+  await wait(900);
+
+  openBook.classList.remove("opening");
+
+  isAnimating = false;
+}
+
+/* RENDER BOOK CONTENT */
+
+function renderBook() {
+
+  const work = literatureWorks[currentIndex];
+
+  const number = formatNumber(work.id);
+
+  document.getElementById("volumeNumber").textContent =
+    `VOLUME ${number} / ${total}`;
+
+  document.getElementById("coverNumber").textContent =
+    `VOL. ${number}`;
+
+  document.getElementById("readerPagination").textContent =
+    `${number} / ${total}`;
+
+  document.getElementById("workTitle").textContent =
+    "이름 없는 작품";
+
+  document.getElementById("leftText").textContent =
+    work.left;
+
+  document.getElementById("rightText").textContent =
+    work.right;
+
+  openBook.style.setProperty(
+    "--active-color",
+    work.color
+  );
+
+  answerResult.innerHTML = "";
+  answerResult.className = "answer-result";
+
+  humanButton.disabled = false;
+  aiButton.disabled = false;
+
+  humanButton.className = "";
+  aiButton.className = "";
+
+  if (answers[work.id]) {
+    showAnswer(work);
+  }
+}
+
+/* ANSWER */
+
+function selectAnswer(choice) {
+
+  if (isAnimating) return;
+
+  const work = literatureWorks[currentIndex];
+
+  if (answers[work.id]) return;
+
+  answers[work.id] = {
+    choice: choice,
+    correct: choice === work.answer
+  };
+
+  showAnswer(work);
+  updateBookStatus(work);
+  updateProgress();
+}
+
+function showAnswer(work) {
+
+  const result = answers[work.id];
+
+  if (!result) return;
+
+  humanButton.disabled = true;
+  aiButton.disabled = true;
+
+  const selectedButton =
+    result.choice === "human"
+      ? humanButton
+      : aiButton;
+
+  selectedButton.classList.add(
+    result.correct
+      ? "selected-correct"
+      : "selected-incorrect"
+  );
+
+  document.getElementById("workTitle").textContent =
+    work.title;
+
+  answerResult.className =
+    `answer-result ${
+      result.correct ? "correct" : "incorrect"
+    }`;
+
+  const heading = document.createElement("h3");
+
+  heading.textContent =
+    result.correct ? "CORRECT ✓" : "INCORRECT ×";
+
+  const creator = document.createElement("p");
+
+  creator.textContent =
+    `정답: ${work.answer.toUpperCase()} · ${work.artist}`;
+
+  const description = document.createElement("p");
+
+  description.textContent = work.description;
+
+  answerResult.replaceChildren(
+    heading,
+    creator,
+    description
+  );
+}
+
+function updateBookStatus(work) {
+
+  const book = document.querySelector(
+    `.shelf-book[data-id="${work.id}"]`
+  );
+
+  const result = answers[work.id];
+
+  book.classList.remove("correct", "incorrect");
+
+  book.classList.add(
+    result.correct ? "correct" : "incorrect"
+  );
+}
+
+/* NEXT / PREVIOUS BOOK */
+
+async function moveBook(direction) {
+
+  if (isAnimating || !bookModal.open) return;
+
+  isAnimating = true;
+
+  getShelfBook(currentIndex).classList.remove(
+    "extracted"
+  );
+
+  currentIndex =
+    (currentIndex + direction + total) % total;
+
+  getShelfBook(currentIndex).classList.add(
+    "extracted"
+  );
+
+  openBook.classList.remove("turning");
+
+  void openBook.offsetWidth;
+
+  renderBook();
+
+  openBook.classList.add("turning");
+
+  await wait(450);
+
+  openBook.classList.remove("turning");
+
+  isAnimating = false;
+}
+
+/* RETURN BOOK */
+
+async function returnBook() {
+
+  if (isAnimating || !bookModal.open) return;
+
+  isAnimating = true;
+
+  const work = literatureWorks[currentIndex];
+
+  const source = getShelfBook(currentIndex);
+
+  openBook.classList.remove("opening", "turning");
+  openBook.classList.add("closing");
+
+  await wait(650);
+
+  const coverRect = document
+    .getElementById("bookCover")
+    .getBoundingClientRect();
+
+  const flyingBook = createFlyingBook(
+    work,
+    coverRect
+  );
+
+  bookModal.close();
+
+  openBook.classList.remove("closing");
+
+  const target = source.getBoundingClientRect();
+
+  const animation = flyingBook.animate(
+    [
+      {
+        left: `${coverRect.left}px`,
+        top: `${coverRect.top}px`,
+        width: `${coverRect.width}px`,
+        height: `${coverRect.height}px`,
+        transform:
+          "perspective(900px) rotateY(0deg)"
+      },
+      {
+        offset: 0.7,
+        left: `${target.left}px`,
+        top: `${target.top - 25}px`,
+        width: `${target.width}px`,
+        height: `${target.height}px`,
+        transform:
+          "perspective(900px) rotateY(-30deg)"
+      },
+      {
+        left: `${target.left}px`,
+        top: `${target.top}px`,
+        width: `${target.width}px`,
+        height: `${target.height}px`,
+        transform:
+          "perspective(900px) rotateY(0deg)"
+      }
+    ],
+    {
+      duration: reducedMotion ? 1 : 750,
+      easing: "ease-in-out",
+      fill: "forwards"
+    }
+  );
+
+  await animation.finished;
+
+  flyingBook.remove();
+
+  source.classList.remove("extracted");
+
+  isAnimating = false;
+
+  source.focus({ preventScroll: true });
+}
+
+/* PROGRESS */
+
+function updateProgress() {
+
+  const answered = Object.keys(answers).length;
+
+  document.getElementById("progressText").textContent =
+    `${answered} / ${total}`;
+
+  document.getElementById("progressFill").style.width =
+    `${(answered / total) * 100}%`;
+}
+
+/* SCORE */
+
+function showScore() {
+
+  const answered = Object.keys(answers).length;
+
+  const correct = Object.values(answers).filter(
+    result => result.correct
+  ).length;
+
+  const incorrect = answered - correct;
+
+  const accuracy = answered
+    ? Math.round((correct / answered) * 100)
+    : 0;
+
+  document.getElementById("scoreContent").innerHTML = `
+    <div class="score-value">${accuracy}%</div>
+
+    <div class="score-detail">
+      관람한 작품: ${answered} / ${total}<br>
+      정답: ${correct}<br>
+      오답: ${incorrect}<br>
+      남은 작품: ${total - answered}
+    </div>
+  `;
+
+  scoreModal.showModal();
+}
+
+/* EVENTS */
+
+humanButton.addEventListener("click", () => {
+  selectAnswer("human");
+});
+
+aiButton.addEventListener("click", () => {
+  selectAnswer("ai");
+});
+
+document.getElementById("closeBook")
+  .addEventListener("click", returnBook);
+
+document.getElementById("prevBook")
+  .addEventListener("click", () => moveBook(-1));
+
+document.getElementById("nextBook")
+  .addEventListener("click", () => moveBook(1));
+
+document.getElementById("scoreButton")
+  .addEventListener("click", showScore);
+
+document.getElementById("closeScore")
+  .addEventListener("click", () => {
+    scoreModal.close();
+  });
+
+bookModal.addEventListener("cancel", event => {
+  event.preventDefault();
+  returnBook();
+});
+
+bookModal.addEventListener("click", event => {
+
+  if (event.target === bookModal) {
+    returnBook();
+  }
+
+});
+
+document.addEventListener("keydown", event => {
+
+  if (!bookModal.open || isAnimating) return;
+
+  if (event.key === "ArrowLeft") {
+    event.preventDefault();
+    moveBook(-1);
+  }
+
+  if (event.key === "ArrowRight") {
+    event.preventDefault();
+    moveBook(1);
+  }
+
+});
+
+/* INITIALIZE */
+
+createBooks();
+updateProgress();
