@@ -1144,3 +1144,52 @@ createGallery();
 updateProgress();
 
 updateArtworkStatus();
+
+
+/* ========================================
+   관람 기록 저장 및 복원
+======================================== */
+
+const savedArtAnswers =
+    GalleryProgress.load("art");
+
+artWorks.forEach(artwork => {
+
+    const saved = savedArtAnswers[artwork.id];
+
+    if (saved &&
+        (saved.choice === "human" ||
+         saved.choice === "ai")) {
+
+        answers[artwork.id] = saved.choice;
+
+    }
+
+});
+
+const originalArtUpdateProgress = updateProgress;
+
+updateProgress = function () {
+
+    originalArtUpdateProgress();
+
+    GalleryProgress.save(
+        "art",
+        answers,
+        artWorks
+    );
+
+};
+
+updateProgress();
+updateArtworkStatus();
+
+/* 뒤로 가기 시 저장 기록 다시 불러오기 */
+
+window.addEventListener("pageshow", event => {
+
+    if (event.persisted) {
+        window.location.reload();
+    }
+
+});
