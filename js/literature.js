@@ -1,3 +1,4 @@
+
 const topShelf = document.getElementById("topShelf");
 const bottomShelf = document.getElementById("bottomShelf");
 
@@ -29,6 +30,108 @@ const wait = ms =>
 
 function formatNumber(number) {
   return String(number).padStart(2, "0");
+}
+
+/* TITLE DESIGN */
+
+const titleStyle = document.createElement("style");
+
+titleStyle.textContent = `
+  #workTitle {
+    margin-bottom: 8px;
+    overflow-wrap: anywhere;
+  }
+
+  #workTitle.anonymous-title {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(18px, 3vw, 32px);
+    font-weight: 400;
+    letter-spacing: -0.5px;
+    color: #35312c;
+  }
+
+  #workTitle.revealed-title {
+    font-family: "Noto Serif KR", serif;
+    font-size: clamp(16px, 2.5vw, 25px);
+    font-weight: 500;
+    color: #35312c;
+  }
+
+  #workSubtitle {
+    display: block;
+    font-family: "Montserrat", "Noto Sans KR", sans-serif;
+    font-size: 10px;
+    letter-spacing: 4px;
+    font-weight: 500;
+    color: #998e7c;
+    margin-bottom: 20px;
+    line-height: 1.6;
+  }
+
+  #workSubtitle.revealed-subtitle {
+    font-size: 10px;
+    letter-spacing: 0.5px;
+    color: #8c8170;
+  }
+
+  @media (max-width: 768px) {
+    #workTitle.anonymous-title {
+      font-size: clamp(14px, 4vw, 21px);
+    }
+
+    #workTitle.revealed-title {
+      font-size: 16px;
+    }
+
+    #workSubtitle {
+      font-size: 8px;
+      letter-spacing: 2px;
+      margin-bottom: 14px;
+    }
+
+    #workSubtitle.revealed-subtitle {
+      font-size: 8px;
+      letter-spacing: 0;
+    }
+  }
+`;
+
+document.head.appendChild(titleStyle);
+
+function updateWorkTitle(work, revealed = false) {
+
+  const title = document.getElementById("workTitle");
+
+  let subtitle = document.getElementById("workSubtitle");
+
+  if (!subtitle) {
+    subtitle = document.createElement("span");
+    subtitle.id = "workSubtitle";
+
+    title.insertAdjacentElement("afterend", subtitle);
+  }
+
+  if (revealed) {
+
+    title.textContent = work.title;
+
+    title.classList.remove("anonymous-title");
+    title.classList.add("revealed-title");
+
+    subtitle.textContent = work.artist;
+    subtitle.className = "revealed-subtitle";
+
+  } else {
+
+    title.textContent =
+      `WORK No. ${formatNumber(work.id)}`;
+
+    title.classList.remove("revealed-title");
+    title.classList.add("anonymous-title");
+
+    subtitle.textContent = "UNTITLED";
+    subtitle.className = "";
+  }
 }
 
 /* CREATE BOOKS */
@@ -91,6 +194,7 @@ function createBooks() {
 }
 
 function getShelfBook(index) {
+
   return document.querySelector(
     `.shelf-book[data-id="${literatureWorks[index].id}"]`
   );
@@ -227,8 +331,9 @@ function renderBook() {
   document.getElementById("readerPagination").textContent =
     `${number} / ${total}`;
 
-  document.getElementById("workTitle").textContent =
-    "이름 없는 작품";
+  /* 작품 번호 및 부제목 표시 */
+
+  updateWorkTitle(work, false);
 
   document.getElementById("leftText").textContent =
     work.left;
@@ -295,8 +400,9 @@ function showAnswer(work) {
       : "selected-incorrect"
   );
 
-  document.getElementById("workTitle").textContent =
-    work.title;
+  /* 실제 작품 제목과 작가 공개 */
+
+  updateWorkTitle(work, true);
 
   answerResult.className =
     `answer-result ${
