@@ -96,3 +96,122 @@ window.addEventListener("pageshow", () => {
     pageTransition?.classList.remove("active");
 
 });
+
+
+/* ========================================
+   통합 관람 진행률 및 엔딩
+======================================== */
+
+const finalEntrance =
+    document.createElement("div");
+
+finalEntrance.className = "final-entrance";
+
+finalEntrance.innerHTML = `
+    <a href="ending.html"
+       class="final-button"
+       id="finalButton">
+
+        <span id="finalLabel">
+            FINAL EXHIBITION
+        </span>
+
+        <span id="finalProgress">
+            0 / 24
+        </span>
+
+    </a>
+
+    <p id="finalGuide">
+        모든 작품을 판별하면 입장할 수 있습니다.
+    </p>
+`;
+
+document.querySelector(".exhibitions")
+    .appendChild(finalEntrance);
+
+const finalButton =
+    document.getElementById("finalButton");
+
+function updateGalleryProgress() {
+
+    const result = GalleryProgress.summary();
+
+    const artCount = document.querySelector(
+        'a[href="art.html"] .room-count'
+    );
+
+    const literatureCount = document.querySelector(
+        'a[href="literature.html"] .room-count'
+    );
+
+    if (artCount) {
+
+        artCount.textContent =
+            `${result.art.completed} / 12 WORKS`;
+
+    }
+
+    if (literatureCount) {
+
+        literatureCount.textContent =
+            `${result.literature.completed} / 12 WORKS`;
+
+    }
+
+    document.getElementById("finalProgress")
+        .textContent =
+            `${result.completed} / 24`;
+
+    finalButton.classList.toggle(
+        "unlocked",
+        result.unlocked
+    );
+
+    finalButton.setAttribute(
+        "aria-disabled",
+        String(!result.unlocked)
+    );
+
+    document.getElementById("finalLabel")
+        .textContent = result.unlocked
+            ? "ENTER FINAL EXHIBITION ↗"
+            : "FINAL EXHIBITION";
+
+    document.getElementById("finalGuide")
+        .textContent = result.unlocked
+            ? "마지막 전시 공간이 열렸습니다."
+            : "모든 작품을 판별하면 입장할 수 있습니다.";
+
+}
+
+finalButton.addEventListener("click", event => {
+
+    event.preventDefault();
+
+    if (!GalleryProgress.summary().unlocked) {
+        return;
+    }
+
+    pageTransition?.classList.add("active");
+
+    setTimeout(() => {
+
+        window.location.href = "ending.html";
+
+    }, 450);
+
+});
+
+window.addEventListener(
+    "pageshow",
+    updateGalleryProgress
+);
+
+window.addEventListener(
+    "storage",
+    updateGalleryProgress
+);
+
+updateGalleryProgress();
+
