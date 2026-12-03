@@ -935,3 +935,26 @@ footer {
     transition-duration: 0.01ms !important;
   }
 }
+/* WORK HEADING */
+#workTitle {
+  font-family: Georgia, "Noto Serif KR", serif;
+  font-size: clamp(18px, 2.5vw, 29px);
+  font-weight: 500;
+  margin-bottom: 7px;
+  letter-spacing: 0.3px;
+  overflow-wrap: anywhere;
+}
+#workSubtitle {
+  display: block;
+  font-size: 9px;
+  letter-spacing: 4px;
+  color: #8c8170;
+  margin-bottom: 18px;
+  overflow-wrap: anywhere;
+}
+#workTitle.work-revealed { font-family: "Noto Serif KR", serif; }
+#workSubtitle.work-revealed { letter-spacing: 0.4px; line-height: 1.6; }
+@media (max-width: 768px) {
+  #workTitle { font-size: clamp(14px, 3.5vw, 20px); }
+  #workSubtitle { font-size: 8px; letter-spacing: 2px; }
+}
