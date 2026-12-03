@@ -1,1 +1,481 @@
 
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&family=Noto+Sans+KR:wght@300;400;500;600&display=swap');
+
+:root {
+    --black: #171717;
+    --gray: #777777;
+    --white: #ffffff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    min-height: 100%;
+}
+
+body {
+    min-height: 100vh;
+    min-height: 100svh;
+
+    font-family: "Montserrat",
+                 "Noto Sans KR",
+                 sans-serif;
+
+    color: var(--black);
+    background: #f4f3f0;
+
+    display: flex;
+    flex-direction: column;
+
+    isolation: isolate;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button {
+    font: inherit;
+    cursor: pointer;
+}
+
+/* 미술관 공간 */
+
+.gallery-wall {
+    position: fixed;
+    inset: 0;
+
+    background:
+        radial-gradient(
+            ellipse at 50% 0%,
+            #ffffff 0%,
+            #f5f4f1 55%,
+            #deddd8 100%
+        );
+
+    z-index: -3;
+}
+
+.gallery-floor {
+    position: fixed;
+
+    left: 0;
+    right: 0;
+    bottom: 0;
+
+    height: 15vh;
+
+    background:
+        linear-gradient(
+            to bottom,
+            #d2d0ca,
+            #e5e3df
+        );
+
+    border-top: 1px solid #c8c6c0;
+
+    z-index: -2;
+}
+
+/* 상단 */
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 28px 5%;
+
+    opacity: 0;
+
+    animation: fadeIn 1s ease 2s forwards;
+}
+
+.logo {
+    font-size: 30px;
+    font-weight: 800;
+    letter-spacing: -2px;
+}
+
+.header > span {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 3px;
+}
+
+/* 엔딩 메인 */
+
+.ending {
+    flex: 1;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 30px 24px 60px;
+}
+
+.ending-content {
+    width: 100%;
+    max-width: 850px;
+
+    text-align: center;
+}
+
+.eyebrow {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 5px;
+
+    color: #777777;
+
+    margin-bottom: 24px;
+}
+
+h1 {
+    font-size: clamp(40px, 5vw, 76px);
+    font-weight: 600;
+
+    letter-spacing: -0.045em;
+    line-height: 1.02;
+}
+
+.divider {
+    width: 50px;
+    height: 1px;
+
+    background: #999999;
+
+    margin: 30px auto;
+}
+
+.intro {
+    font-family: "Noto Sans KR", sans-serif;
+    font-size: 14px;
+
+    color: #555555;
+}
+
+/* 통합 정답률 */
+
+.result {
+    margin-top: 36px;
+}
+
+.result-label {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 4px;
+
+    color: #888888;
+}
+
+.accuracy {
+    margin-top: 8px;
+
+    font-size: clamp(76px, 10vw, 130px);
+    font-weight: 300;
+
+    line-height: 1.1;
+    letter-spacing: -6px;
+
+    font-variant-numeric: tabular-nums;
+}
+
+.accuracy small {
+    font-size: 35px;
+    font-weight: 400;
+    letter-spacing: -1px;
+
+    margin-left: 6px;
+}
+
+.correct-text {
+    margin-top: 10px;
+
+    font-size: 11px;
+    letter-spacing: 3px;
+
+    color: #777777;
+}
+
+/* 전시관별 결과 */
+
+.room-results {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+
+    max-width: 520px;
+
+    margin: 34px auto 0;
+    padding: 26px 0;
+
+    border-top: 1px solid #c9c7c2;
+    border-bottom: 1px solid #c9c7c2;
+}
+
+.room-result:first-child {
+    border-right: 1px solid #c9c7c2;
+}
+
+.room-result p {
+    font-size: 9px;
+    letter-spacing: 3px;
+
+    color: #888888;
+}
+
+.room-result h2 {
+    margin-top: 10px;
+
+    font-size: 15px;
+    font-weight: 500;
+    letter-spacing: 2px;
+}
+
+.room-result div {
+    margin-top: 12px;
+
+    font-size: 30px;
+    font-weight: 400;
+    letter-spacing: -1px;
+}
+
+/* 마지막 메시지 */
+
+.message {
+    margin-top: 36px;
+
+    font-family: "Noto Sans KR", sans-serif;
+}
+
+.message p {
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.9;
+
+    color: #666666;
+
+    margin-bottom: 20px;
+}
+
+.message .last-question {
+    margin-top: 26px;
+
+    font-size: 15px;
+    font-weight: 500;
+
+    color: #222222;
+}
+
+/* 하단 버튼 */
+
+.actions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+
+    gap: 12px;
+
+    margin-top: 32px;
+}
+
+.home-button,
+.restart-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 210px;
+
+    padding: 17px 24px;
+
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 2px;
+
+    transition:
+        background 0.3s ease,
+        color 0.3s ease,
+        transform 0.3s ease;
+}
+
+.home-button {
+    background: #171717;
+    color: #ffffff;
+
+    border: 1px solid #171717;
+}
+
+.restart-button {
+    background: transparent;
+    color: #171717;
+
+    border: 1px solid #777777;
+}
+
+.home-button:hover,
+.restart-button:hover {
+    transform: translateY(-3px);
+}
+
+.home-button:hover {
+    background: #444444;
+}
+
+.restart-button:hover {
+    background: #171717;
+    color: #ffffff;
+}
+
+/* 하단 문구 */
+
+.footer {
+    padding: 24px;
+
+    text-align: center;
+
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: 2px;
+
+    color: #777777;
+}
+
+/* 순차 등장 */
+
+.reveal {
+    opacity: 0;
+
+    animation: fadeUp 1s ease forwards;
+}
+
+.stage-1 {
+    animation-delay: 2s;
+}
+
+.stage-2 {
+    animation-delay: 3s;
+}
+
+.stage-3 {
+    animation-delay: 4s;
+}
+
+.stage-4 {
+    animation-delay: 5s;
+}
+
+.stage-5 {
+    animation-delay: 6s;
+}
+
+.stage-6 {
+    animation-delay: 7s;
+}
+
+@keyframes fadeUp {
+
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeIn {
+
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+/* 모바일 */
+
+@media (max-width: 600px) {
+
+    .header {
+        padding: 22px 6%;
+    }
+
+    .logo {
+        font-size: 25px;
+    }
+
+    .header > span {
+        font-size: 8px;
+        letter-spacing: 2px;
+    }
+
+    .ending {
+        padding: 25px 20px 40px;
+    }
+
+    .eyebrow {
+        font-size: 8px;
+        letter-spacing: 3px;
+    }
+
+    h1 {
+        font-size: 40px;
+    }
+
+    .accuracy {
+        font-size: 90px;
+    }
+
+    .room-result h2 {
+        font-size: 12px;
+        letter-spacing: 1px;
+    }
+
+    .room-result div {
+        font-size: 25px;
+    }
+
+    .message p {
+        font-size: 12px;
+    }
+
+    .message .last-question {
+        font-size: 13px;
+    }
+
+    .actions {
+        flex-direction: column;
+    }
+
+    .home-button,
+    .restart-button {
+        width: 100%;
+    }
+
+    .footer {
+        font-size: 7px;
+        letter-spacing: 1px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .reveal,
+    .header {
+        animation: none;
+        opacity: 1;
+        transform: none;
+    }
+}
+
