@@ -660,3 +660,58 @@ document.addEventListener("keydown", event => {
 
 createBooks();
 updateProgress();
+
+
+/* ========================================
+   관람 기록 저장 및 복원
+======================================== */
+
+const savedLiteratureAnswers =
+    GalleryProgress.load("literature");
+
+literatureWorks.forEach(work => {
+
+    const saved =
+        savedLiteratureAnswers[work.id];
+
+    if (saved &&
+        (saved.choice === "human" ||
+         saved.choice === "ai")) {
+
+        answers[work.id] = {
+            choice: saved.choice,
+            correct: saved.choice === work.answer
+        };
+
+        updateBookStatus(work);
+
+    }
+
+});
+
+const originalLiteratureUpdateProgress =
+    updateProgress;
+
+updateProgress = function () {
+
+    originalLiteratureUpdateProgress();
+
+    GalleryProgress.save(
+        "literature",
+        answers,
+        literatureWorks
+    );
+
+};
+
+updateProgress();
+
+/* 뒤로 가기 시 저장 기록 다시 불러오기 */
+
+window.addEventListener("pageshow", event => {
+
+    if (event.persisted) {
+        window.location.reload();
+    }
+
+});
