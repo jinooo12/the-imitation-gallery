@@ -1,3 +1,4 @@
+
 @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@300;400;500;600&display=swap');
 
 /* ========================================
@@ -24,7 +25,9 @@ html {
 body {
     min-height: 100vh;
     min-height: 100svh;
+
     font-family: 'Montserrat', 'Noto Sans KR', sans-serif;
+
     color: var(--black);
     background: #eeeeec;
 
@@ -84,9 +87,6 @@ button {
    03. 인트로 강제 숨김
 ======================================== */
 
-/* JavaScript에서 intro-loading 클래스를
-   제거하기 전까지 배경만 표시 */
-
 body.intro-loading .header,
 body.intro-loading .main,
 body.intro-loading main,
@@ -101,7 +101,6 @@ body.intro-loading .background-overlay {
     visibility: hidden !important;
     pointer-events: none !important;
     animation: none !important;
-
 }
 
 
@@ -154,7 +153,7 @@ body.intro-loading .background-overlay {
     justify-content: space-between;
     align-items: center;
 
-    padding: 3vh 5% 5vh;
+    padding: 3vh 5% 4vh;
 }
 
 .hero {
@@ -212,7 +211,7 @@ body.intro-loading .background-overlay {
 
 .exhibitions {
     width: 100%;
-    max-width: 1050px;
+    max-width: 860px;
 
     margin-top: 60px;
 }
@@ -224,14 +223,15 @@ body.intro-loading .background-overlay {
     font-weight: 600;
     letter-spacing: 4px;
 
-    margin-bottom: 22px;
+    margin-bottom: 24px;
 }
 
 .room-list {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
 
-    gap: 18px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 24px;
 }
 
 
@@ -244,8 +244,8 @@ body.intro-loading .background-overlay {
 
     display: block;
 
-    min-height: 150px;
-    padding: 26px 28px;
+    min-height: 190px;
+    padding: 30px 34px;
 
     background: rgba(255, 255, 255, 0.72);
 
@@ -253,6 +253,9 @@ body.intro-loading .background-overlay {
 
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
+
+    box-shadow:
+        0 5px 20px rgba(0, 0, 0, 0.035);
 
     transition:
         transform 0.35s ease,
@@ -265,51 +268,107 @@ body.intro-loading .background-overlay {
 
     transform: translateY(-8px);
 
-    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.09);
+    box-shadow:
+        0 15px 35px rgba(0, 0, 0, 0.09);
 }
+
+.room-card:focus-visible {
+    outline: 2px solid #333333;
+    outline-offset: 5px;
+}
+
+
+/* 전시관 번호 */
 
 .room-number {
     font-size: 10px;
     font-weight: 500;
-    letter-spacing: 2px;
+    letter-spacing: 3px;
 
     color: #666666;
 }
 
-.room-card h2 {
-    margin-top: 18px;
 
-    font-size: clamp(20px, 2.2vw, 30px);
+/* 전시관 제목 */
+
+.room-card h2 {
+    margin-top: 20px;
+
+    font-size: clamp(25px, 2.8vw, 38px);
     font-weight: 600;
-    letter-spacing: -1px;
+    letter-spacing: -1.5px;
 }
+
+
+/* 전시관 설명 */
 
 .room-card p {
     margin-top: 8px;
 
     font-family: 'Noto Sans KR', sans-serif;
-    font-size: 12px;
+    font-size: 13px;
 
     color: #555555;
 }
 
+
+/* 작품 수 */
+
+.room-count {
+    display: block;
+
+    margin-top: 22px;
+
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: 2px;
+
+    color: #777777;
+}
+
+
+/* 입장 화살표 */
+
 .arrow {
     position: absolute;
-    right: 24px;
-    bottom: 22px;
 
-    font-size: 25px;
+    right: 28px;
+    bottom: 26px;
+
+    font-size: 30px;
 
     transition: transform 0.3s ease;
 }
 
 .room-card:hover .arrow {
-    transform: translate(3px, -3px);
+    transform: translate(4px, -4px);
 }
 
 
 /* ========================================
-   08. 하단 문구
+   08. 전체 전시 작품 수
+======================================== */
+
+.exhibition-summary {
+    margin-top: 26px;
+
+    text-align: center;
+
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 3px;
+
+    color: #555555;
+}
+
+.summary-dot {
+    display: inline-block;
+    margin: 0 7px;
+}
+
+
+/* ========================================
+   09. 하단 문구
 ======================================== */
 
 .footer {
@@ -329,7 +388,7 @@ body.intro-loading .background-overlay {
 
 
 /* ========================================
-   09. ABOUT 팝업
+   10. ABOUT 팝업
 ======================================== */
 
 .about-modal {
@@ -338,7 +397,7 @@ body.intro-loading .background-overlay {
 
     margin: auto;
 
-    width: min(540px, 90%);
+    width: min(560px, 90%);
     max-height: 90vh;
 
     overflow: auto;
@@ -368,6 +427,7 @@ body.intro-loading .background-overlay {
 
 .about-modal p:not(.eyebrow) {
     font-family: 'Noto Sans KR', sans-serif;
+
     font-size: 14px;
     line-height: 1.9;
 
@@ -378,6 +438,7 @@ body.intro-loading .background-overlay {
 
 .close-button {
     position: absolute;
+
     top: 15px;
     right: 20px;
 
@@ -398,11 +459,17 @@ body.intro-loading .background-overlay {
 
     font-size: 11px;
     letter-spacing: 2px;
+
+    transition: background 0.3s ease;
+}
+
+.modal-enter:hover {
+    background: #444444;
 }
 
 
 /* ========================================
-   10. 전시관 이동 효과
+   11. 전시관 이동 효과
 ======================================== */
 
 .page-transition {
@@ -426,12 +493,8 @@ body.intro-loading .background-overlay {
 
 
 /* ========================================
-   11. 인트로 종료 후 등장 애니메이션
+   12. 인트로 종료 후 등장 애니메이션
 ======================================== */
-
-/* JavaScript가 intro-loading 클래스를
-   제거하면 아래 애니메이션이 실행됨 */
-
 
 /* 배경 오버레이 */
 
@@ -496,22 +559,22 @@ body:not(.intro-loading) .room-card:nth-child(2) {
 }
 
 
-/* MUSIC */
+/* 전체 작품 수 */
 
-body:not(.intro-loading) .room-card:nth-child(3) {
-    animation: roomEnter 0.8s ease 0.7s backwards;
+body:not(.intro-loading) .exhibition-summary {
+    animation: fadeIn 0.8s ease 0.75s both;
 }
 
 
 /* 하단 문구 */
 
 body:not(.intro-loading) .footer {
-    animation: fadeIn 0.8s ease 0.7s both;
+    animation: fadeIn 0.8s ease 0.8s both;
 }
 
 
 /* ========================================
-   12. 애니메이션 정의
+   13. 애니메이션 정의
 ======================================== */
 
 @keyframes fadeIn {
@@ -525,7 +588,6 @@ body:not(.intro-loading) .footer {
         opacity: 1;
         visibility: visible;
     }
-
 }
 
 @keyframes fadeUp {
@@ -543,7 +605,6 @@ body:not(.intro-loading) .footer {
 
         transform: translateY(0);
     }
-
 }
 
 @keyframes roomEnter {
@@ -561,12 +622,11 @@ body:not(.intro-loading) .footer {
 
         transform: translateY(0);
     }
-
 }
 
 
 /* ========================================
-   13. 태블릿 및 모바일 대응
+   14. 태블릿 화면 대응
 ======================================== */
 
 @media (max-width: 768px) {
@@ -601,21 +661,38 @@ body:not(.intro-loading) .footer {
     }
 
     .room-list {
-        grid-template-columns: 1fr;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
 
-        gap: 12px;
+        gap: 14px;
     }
 
     .room-card {
-        min-height: 110px;
+        min-height: 160px;
 
-        padding: 20px 24px;
+        padding: 22px 20px;
     }
 
     .room-card h2 {
-        margin-top: 10px;
+        margin-top: 16px;
 
-        font-size: 25px;
+        font-size: clamp(18px, 3.5vw, 28px);
+    }
+
+    .room-card p {
+        font-size: 11px;
+    }
+
+    .room-count {
+        margin-top: 18px;
+
+        font-size: 8px;
+    }
+
+    .arrow {
+        right: 18px;
+        bottom: 18px;
+
+        font-size: 24px;
     }
 
     .footer {
@@ -626,12 +703,11 @@ body:not(.intro-loading) .footer {
     .about-modal {
         padding: 35px 25px;
     }
-
 }
 
 
 /* ========================================
-   14. 작은 모바일 화면 대응
+   15. 작은 모바일 화면 대응
 ======================================== */
 
 @media (max-width: 480px) {
@@ -648,8 +724,25 @@ body:not(.intro-loading) .footer {
         font-size: 9px;
     }
 
+    .room-list {
+        grid-template-columns: 1fr;
+
+        gap: 12px;
+    }
+
     .room-card {
-        min-height: 100px;
+        min-height: 135px;
+
+        padding: 20px 24px;
+    }
+
+    .room-card h2 {
+        font-size: 26px;
+        margin-top: 10px;
+    }
+
+    .room-count {
+        margin-top: 14px;
     }
 
     .arrow {
@@ -657,4 +750,29 @@ body:not(.intro-loading) .footer {
         bottom: 18px;
     }
 
+    .section-label {
+        font-size: 9px;
+        letter-spacing: 2px;
+    }
+
+    .exhibition-summary {
+        font-size: 9px;
+        letter-spacing: 2px;
+    }
+}
+
+
+/* ========================================
+   16. 움직임 최소화 설정 대응
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-delay: 0ms !important;
+        transition-duration: 0.01ms !important;
+    }
 }
