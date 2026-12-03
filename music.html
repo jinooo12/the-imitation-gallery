@@ -1,1 +1,194 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MUSIC | THE IMITATION GALLERY</title>
+  <link rel="stylesheet" href="css/music.css">
+  <script src="js/music-data.js" defer></script>
+  <script src="js/music.js" defer></script>
+</head>
 
+<body>
+
+  <header class="header">
+    <a href="index.html" class="back-link">
+      ← BACK TO GALLERY
+    </a>
+    <a href="index.html" class="logo">
+      THE IMITATION GALLERY
+    </a>
+    <span class="room-info">ROOM 03 / MUSIC</span>
+  </header>
+
+  <main class="main">
+
+    <section class="gallery-title">
+      <span class="eyebrow">EXHIBITION 03</span>
+      <h1>MUSIC GALLERY</h1>
+      <p>소리를 감상하고 창작자의 정체를 찾아보세요.</p>
+    </section>
+
+    <section class="gallery-space">
+
+      <div class="wall"></div>
+      <div class="floor"></div>
+
+      <div class="record-cabinet">
+        <div class="record-row" id="topShelf"></div>
+        <div class="shelf-board"></div>
+        <div class="record-row" id="bottomShelf"></div>
+        <div class="shelf-board"></div>
+      </div>
+
+      <span class="gallery-caption">
+        THE SOUND OF CREATION
+      </span>
+
+    </section>
+
+    <section class="gallery-bottom">
+      <div class="progress-area">
+        <div class="progress-heading">
+          <span>EXPLORATION PROGRESS</span>
+          <span id="progressText">0 / 12</span>
+        </div>
+        <div class="progress-track">
+          <div id="progressFill"></div>
+        </div>
+      </div>
+
+      <button class="score-button" id="scoreButton">
+        VIEW SCORE
+      </button>
+    </section>
+
+  </main>
+
+  <footer>
+    THE IMITATION GALLERY — MUSIC EXHIBITION
+  </footer>
+
+  <!-- 음악 감상 화면 -->
+
+  <dialog class="music-modal" id="musicModal">
+
+    <div class="listening-room">
+
+      <div class="room-header">
+        <span>LISTENING ROOM</span>
+        <span id="recordNumber">RECORD 01 / 12</span>
+        <button id="closeMusic" class="close-button"
+                aria-label="닫기">×</button>
+      </div>
+
+      <div class="player-stage" id="playerStage">
+
+        <div class="album-display" id="albumDisplay">
+          <div class="album-face">
+            <span>THE IMITATION GALLERY</span>
+            <strong id="albumNumber">01</strong>
+            <i></i>
+            <small>UNTITLED</small>
+          </div>
+        </div>
+
+        <div class="turntable" id="turntable">
+
+          <div class="platter"></div>
+
+          <div class="record-carrier" id="recordCarrier">
+            <div class="vinyl" id="vinyl">
+              <div class="record-label">
+                <span>RECORD</span>
+                <strong id="vinylNumber">01</strong>
+                <small>33⅓ RPM</small>
+              </div>
+            </div>
+          </div>
+
+          <div class="tonearm" id="tonearm">
+            <div class="arm-pivot"></div>
+            <div class="arm-rod"></div>
+            <div class="arm-head"></div>
+          </div>
+
+          <div class="power-light" id="powerLight"></div>
+          <div class="rpm-label">33⅓ RPM</div>
+          <div class="speed-knob"></div>
+
+        </div>
+
+      </div>
+
+      <section class="track-info">
+        <h2 id="trackTitle">RECORD No. 01</h2>
+        <p id="trackArtist">UNTITLED</p>
+      </section>
+
+      <section class="player-controls">
+
+        <button id="prevTrack" class="skip-button"
+                aria-label="이전 곡">◀◀</button>
+
+        <button id="playButton" class="play-button"
+                aria-label="재생">▶</button>
+
+        <button id="nextTrack" class="skip-button"
+                aria-label="다음 곡">▶▶</button>
+
+      </section>
+
+      <div class="timeline">
+        <span id="currentTime">0:00</span>
+        <input id="seekBar" type="range"
+               min="0" max="30" value="0" step="0.1"
+               aria-label="재생 위치">
+        <span id="durationTime">0:30</span>
+      </div>
+
+      <p id="playerStatus" class="player-status"
+         aria-live="polite">READY TO PLAY</p>
+
+      <section class="answer-area">
+
+        <h2>HUMAN OR AI?</h2>
+        <p>이 음악은 누가 만들었을까요?</p>
+
+        <div class="answer-buttons">
+          <button id="humanButton">HUMAN</button>
+          <button id="aiButton">AI</button>
+        </div>
+
+        <div id="answerResult" class="answer-result"
+             aria-live="polite"></div>
+
+      </section>
+
+      <div class="reader-navigation">
+        <button id="prevRecord" aria-label="이전 작품">←</button>
+        <span id="pagination">01 / 12</span>
+        <button id="nextRecord" aria-label="다음 작품">→</button>
+      </div>
+
+    </div>
+
+  </dialog>
+
+  <!-- 점수 화면 -->
+
+  <dialog class="score-modal" id="scoreModal">
+
+    <button id="closeScore" class="close-button"
+            aria-label="닫기">×</button>
+
+    <span class="eyebrow">EXHIBITION RESULT</span>
+    <h2>YOUR SCORE</h2>
+    <div id="scoreContent"></div>
+
+  </dialog>
+
+  <audio id="audioPlayer" preload="metadata"></audio>
+
+</body>
+</html>
